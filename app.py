@@ -242,6 +242,7 @@ if file:
         output = BytesIO()
 
         with pd.ExcelWriter(output, engine="openpyxl") as writer:
+            df_g.to_excel(writer, sheet_name="Giocatori", index=False)
             df_r.to_excel(writer, sheet_name="Ruoli", index=False)
             df_plan.to_excel(writer, sheet_name="Training_Plan", index=False)
             df_matrix.to_excel(writer, sheet_name="Training_Matrix", index=False)
